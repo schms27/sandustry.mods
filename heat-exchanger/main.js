@@ -8,8 +8,8 @@ const engineApi = sandkit.engine.api;
 const engineState = sandkit.engine.state;
 
 const TAG = "[heat-exchanger]";
-const ID = "housi-heat-exchanger";
-const SPRITE = "housi-heat-exchanger-sprite";
+const ID = "schms27-heat-exchanger";
+const SPRITE = "schms27-heat-exchanger-sprite";
 const SIZE = 4;               // cells
 const PX_PER_CELL = 4;        // sprite pixels per cell, same as the game's 16x16 Thermal Buffer sprite
 const RELAY_ID = "thermalRelay";
@@ -183,8 +183,8 @@ const DESCRIPTION = "Draws heat from lava below it and pushes it into Thermal Bu
 async function registerBuilding() {
   try {
     api.i18n.register("en", {
-      "housiHeatExchanger|name": NAME,
-      "housiHeatExchanger|description": DESCRIPTION
+      "schms27HeatExchanger|name": NAME,
+      "schms27HeatExchanger|description": DESCRIPTION
     });
   } catch (err) {
     console.warn(TAG, "i18n register failed, using fallback text:", err);
@@ -200,8 +200,8 @@ async function registerBuilding() {
   api.structures.register(
     {
       id: ID,
-      nameKey: "housiHeatExchanger|name",
-      descriptionKey: "housiHeatExchanger|description",
+      nameKey: "schms27HeatExchanger|name",
+      descriptionKey: "schms27HeatExchanger|description",
       name: NAME,
       description: DESCRIPTION,
       categoryKey: "thermal",

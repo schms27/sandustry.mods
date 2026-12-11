@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "housi.heat-exchanger",
+  "name": "Heat Exchanger",
+  "version": "0.1.1",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "description": "Adds a Heat Exchanger (Thermal tab). It draws heat from lava below it, uses the lava up slowly, and feeds the heat into Thermal Buffers touching it. Glows while it holds heat.",
+  "author": "schms27",
+  "configSchema": {
+    "intakeDepth":      { "type": "number", "default": 4, "min": 1, "max": 16, "step": 1, "label": "Intake Depth (cells)", "description": "How many rows under the building it reaches for lava. It also reaches one column past each side." },
+    "lavaCellsPerTick": { "type": "number", "default": 4, "min": 1, "max": 16, "step": 1, "label": "Lava Cells per Second", "description": "How many lava cells it draws from each second." },
+    "heatPerLava":      { "type": "number", "default": 50, "min": 5, "max": 250, "step": 5, "label": "Heat per Lava Cell", "description": "Heat gained from one lava cell. A Thermal Buffer sitting in lava gets 250, but uses the lava up every time." },
+    "lavaUsePercent":   { "type": "number", "default": 10, "min": 0, "max": 100, "step": 5, "label": "Lava Use (%)", "description": "Chance a lava cell is used up when drawn from. 0 makes lava last forever." },
+    "transferPerTick":  { "type": "number", "default": 100, "min": 10, "max": 1000, "step": 10, "label": "Transfer per Buffer per Second", "description": "Heat pushed into each touching Thermal Buffer each second. Buffers cap at 1000." },
+    "bufferCapacity":   { "type": "number", "default": 500, "min": 50, "max": 1000, "step": 50, "label": "Internal Capacity", "description": "Heat it can hold. Shown on hover, like a Thermal Buffer." },
+    "glow":             { "type": "boolean", "default": true, "label": "Glow", "description": "Orange light that brightens with stored heat, and a shimmer when it draws lava." },
+    "debugLog":         { "type": "boolean", "default": false, "label": "Debug Logging", "description": "Log each transfer to the console (F12 / dev tools)." }
+  }
+}

@@ -1,0 +1,17 @@
+# Steam Workshop link file, written by the uploader per machine
+workshop.json
+
+# OS and editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
+
+
+# Local notes, not published
+notes/

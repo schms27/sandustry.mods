@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "id": "housi.machine-overclock",
+  "name": "Machine Overclock",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "description": "Speed and reliability settings for the Smelter, Condenser and Snowmaker, plus a yield boost for every machine recipe. Defaults match vanilla.",
+  "author": "schms27",
+  "configSchema": {
+    "smelterEnabled":        { "type": "boolean", "default": true, "label": "Smelter: Overclock On", "description": "Off leaves the game's own Smelter logic alone. Turning it off mid-game needs a restart." },
+    "smelterCycleMs":        { "type": "number", "default": 500, "min": 50, "max": 2000, "step": 50, "label": "Smelter: Cycle (ms)", "description": "Time between smelts. Vanilla is 500. Lower is faster." },
+    "smelterFailPercent":    { "type": "number", "default": 25, "min": 0, "max": 90, "step": 5, "label": "Smelter: Failure Chance (%)", "description": "Chance a cycle does nothing. Vanilla is 25." },
+    "smelterLavaUsePercent": { "type": "number", "default": 10, "min": 0, "max": 100, "step": 5, "label": "Smelter: Lava Use (%)", "description": "Chance a smelt eats the lava under it. Vanilla is 10. Thermal Relays are used first." },
+
+    "condenserEnabled":       { "type": "boolean", "default": true, "label": "Condenser: Overclock On", "description": "Off leaves the game's own Condenser logic alone. Turning it off mid-game needs a restart." },
+    "condenserCycleMs":       { "type": "number", "default": 500, "min": 50, "max": 2000, "step": 50, "label": "Condenser: Cycle (ms)", "description": "Time between cycles. Vanilla is 500." },
+    "condenserCellsPerCycle": { "type": "number", "default": 2, "min": 1, "max": 16, "step": 1, "label": "Condenser: Cells per Cycle", "description": "How many gas cells around it it condenses each cycle. Vanilla is 2." },
+    "condenserIceUsePercent": { "type": "number", "default": 10, "min": 0, "max": 100, "step": 5, "label": "Condenser: Ice Use (%)", "description": "Chance a cycle eats the Freezing Ice on top. Vanilla is 10. Cold Thermal Relays are used first." },
+
+    "snowmakerEnabled": { "type": "boolean", "default": true, "label": "Snowmaker: Overclock On", "description": "Off leaves the game's own Snowmaker logic alone. Turning it off mid-game needs a restart." },
+    "snowmakerDelayMs": { "type": "number", "default": 800, "min": 50, "max": 5000, "step": 50, "label": "Snowmaker: Base Delay (ms)", "description": "It waits between this and twice this between runs. Vanilla is 800." },
+
+    "recipeYieldBoostPercent": { "type": "number", "default": 0, "min": 0, "max": 100, "step": 5, "label": "All Machines: Recipe Yield Boost (%)", "description": "Closes the gap to a sure result for every recipe: Smelter, Condenser, Steam Dryer, Synthesizer, Snowmaker, Shaker, Kinetic Press and Planter Box. 100 means a recipe never comes up empty. Includes the Shaker's gold chance." },
+
+    "debugLog": { "type": "boolean", "default": false, "label": "Debug Logging", "description": "Log every machine run to the console (F12 / dev tools)." }
+  }
+}
